@@ -35,7 +35,7 @@ describe('grok-stream-rebuilder', () => {
 	it('skips event:/blank/non-JSON lines and honours data: [DONE]', () => {
 		const r = new GrokOpenAiStreamRebuilder({ model: 'm' });
 		assert.equal(r.feedLine('event: message'), '');
-		assert.equal(r.feedLine(' ''), '');
+		assert.equal(r.feedLine(''), '');
 		assert.equal(r.feedLine('noise'), '');
 		const done = r.feedLine('data: [DONE]');
 		assert.ok(done.includes('data: [DONE]'));
