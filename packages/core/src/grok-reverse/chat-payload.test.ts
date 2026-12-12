@@ -243,11 +243,11 @@ describe('grok-reverse parseFrameEvents', () => {
 		const events = parseFrameEvents({
 			result: {
 				response: {
-				webSearchResults: { results: [{ url: 'https://a.com', title: 'A' }] },
-				xSearchResults: {
-					results: [{ username: 'user1', postId: '123' }, { url: searchSourceUrl('u', '1') }],
+					webSearchResults: { results: [{ url: 'https://a.com', title: 'A' }] },
+					xSearchResults: {
+						results: [{ username: 'user1', postId: '123' }, { url: searchSourceUrl('u', '1') }],
+					},
 				},
-			},
 			},
 		});
 		const ev = events.find((e) => e.kind === 'search_sources');

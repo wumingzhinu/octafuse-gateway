@@ -50,13 +50,13 @@ describe('grok-reverse X search sources (R1-03)', () => {
 			result: {
 				response: {
 					xSearchResults: {
-					results: [
-						{ postId: '7', username: 'grok', text: 'news' },
-						{ username: 'missing-post' },
-					],
+						results: [
+							{ postId: '7', username: 'grok', text: 'news' },
+							{ username: 'missing-post' },
+						],
+					},
+					webSearchResults: { results: [{ url: 'https://a.com', title: 'A' }] },
 				},
-				webSearchResults: { results: [{ url: 'https://a.com', title: 'A' }] },
-			},
 			},
 		});
 		const ev = events.find((e) => e.kind === 'search_sources');
