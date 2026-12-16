@@ -126,9 +126,16 @@ modelsRoutes.get('/', async (c) => {
 		kind: kindQuery,
 	});
 
-	const executionCtx = c.executionCtx as { waitUntil?: (promise: Promise<unknown>) => void } | undefined;
+	// Node / 单测环境没有 ExecutionContext，访问 c.executionCtx 会抛错；
+	// 此时降级为不传 waitUntil，缓存写入退化为同步 await（缓存服务本身也会在无 caches 时降级）。
+	let executionCtx: { waitUntil?: (promise: Promise<unknown>) => void } | undefined;
+	try {
+		executionCtx = c.executionCtx as { waitUntil?: (promise: Promise<unknown>) => void } | undefined;
+	} catch {
+		executionCtx = undefined;
+	}
 	const waitUntil = executionCtx?.waitUntil
-		? (promise: Promise<unknown>) => executionCtx.waitUntil!(promise)
+		? (promise: Promise<unknown>) => executionCtx!.waitUntil!(promise)
 		: undefined;
 
 	return withModelsCache(
