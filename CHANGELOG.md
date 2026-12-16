@@ -6,6 +6,10 @@
 
 - **USD→CNY 汇率支持实时获取**：系统配置「汇率换算」卡片新增「获取实时汇率」按钮，点击后从公开汇率 API（open.er-api.com，备用 exchangerate-api.com）拉取实时 USD→CNY 汇率并写入 `system_config.USD_TO_CNY_RATE`，多源自动回退、8 秒超时保护；获取失败保留手动值不受影响，手动输入仍然可用。新增 `POST /admin/config/exchange-rate/fetch` 端点（`config.write` 权限）与 `@octafuse/core/lib/exchange-rate` 模块；模型导入 / 目录同步 / 仪表盘的价格换算继续复用该配置值。四语言按钮文案已补齐。
 
+### 破甲策略
+
+- **破甲策略注入引擎 + 内置人格库 + 管理后台**：新增 `vlm` 之外的独立功能——破甲策略（System Prompt 注入）。按客户端密钥 + 映射后实际模型 ID 精确匹配策略，支持 replace/prepend 注入模式、全局兜底；内置 sub2api-armor-break 14 个人格为默认策略源；管理后台「破甲策略管理」（`/gateway/strategies`）支持策略源与绑定的 CRUD、JSON 导入导出、按需注入与正文瘦身（降智缓解）。数据走 `repositories.strategy`（D1/Postgres/MySQL 三驱动），响应头 `X-OctaFuse-Strategy` 标记生效策略。
+
 ### 部署
 
 - **模型类型新增 VLM（视觉语言模型）**：模型目录判定新增 `vlm` 类型——输出仅 text 且输入含 image 的模型（GPT-4o / Qwen-VL 类）显示专属紫色「VLM」标签，筛选栏、路由筛选、调试台、模拟器、导入弹窗、用户模型预览均支持按 VLM 过滤；`/v1/models?kind=vlm` 生效，`?kind=llm` 不再返回 VLM 模型。同时移除上一版的「多模态」徽标与 `?modality=` 筛选（音频/视频输入的多模态 LLM 仍归 LLM）。判定逻辑见 `@octafuse/core/db/model-kind` 与 `docs/developers/reference/model-kinds.md`。
